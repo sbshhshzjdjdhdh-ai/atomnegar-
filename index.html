@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b35">
+<title>اتم‌نگار | دفتر کشف شیمی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --night:#102b35;--night2:#173d48;--teal:#19a99b;--mint:#a8e3d5;--copper:#e58a61;
+ --cream:#f6f0e5;--paper:#fffdf8;--ink:#18343b;--muted:#6d7f7e;--line:#dce6df;
+ --shadow:0 18px 48px #102b3518;--radius:25px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 8% 15%,#cce9df80 0 2px,transparent 3px),
+ radial-gradient(circle at 88% 42%,#e7b99a55 0 2px,transparent 3px),
+ linear-gradient(135deg,#f4f0e7,#eaf2ed 55%,#f8eee5);background-size:42px 42px,58px 58px,auto;line-height:1.9}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:#102b35f2;color:white;backdrop-filter:blur(16px);box-shadow:0 8px 28px #102b3528}
+.nav{max-width:1200px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-weight:900;font-size:1.25rem}
+.logo{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--copper),#f2bd72);color:#17343b;font-size:1.55rem;box-shadow:0 5px 18px #e58a6140}
+.navlinks{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.navlinks button{border:0;background:transparent;color:#d8e8e2;padding:9px 13px;border-radius:13px;font-size:.88rem}
+.navlinks button:hover,.navlinks button.active{background:#d5f1e9;color:#123b42}
+main{max-width:1200px;margin:auto;padding:30px 22px 45px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:28px;padding:clamp(25px,5vw,58px);border-radius:34px;color:#f9f5eb;background:linear-gradient(120deg,#102b35,#174d55 62%,#286c68);box-shadow:0 24px 65px #102b3530;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #b5e8dc2e;border-radius:50%;width:420px;height:420px;left:-130px;top:-230px;box-shadow:0 0 0 35px #b5e8dc0b,0 0 0 75px #b5e8dc09;z-index:-1}
+.hero:after{width:260px;height:260px;left:auto;right:-100px;top:auto;bottom:-180px}
+.kicker{color:#f0b88e;font-size:.85rem;font-weight:800;letter-spacing:.03em}
+.hero h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.28;margin:9px 0 14px;font-weight:900}
+.hero h1 span{color:#80dbc8}
+.hero p{color:#d6e7df;max-width:620px;margin:0 0 23px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:11px 18px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn.primary{background:linear-gradient(135deg,#a7e6d5,#4fc5b2);color:#10353b}
+.btn.warm{background:linear-gradient(135deg,#f4bd83,#df805d);color:#382c27}
+.btn.ghost{background:#ffffff12;color:white;border:1px solid #ffffff40}
+.atom-stage{height:270px;display:grid;place-items:center;position:relative}
+.atom{width:205px;height:205px;position:relative;transform:rotate(-22deg)}
+.orbit{position:absolute;inset:34px -28px;border:1.5px solid #85dfd1;border-radius:50%;animation:orbit 9s linear infinite}
+.orbit.o2{transform:rotate(60deg);border-color:#f0a67e;animation-duration:12s}
+.orbit.o3{transform:rotate(-60deg);border-color:#c4b2ec;animation-duration:15s}
+.nucleus{position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff2c7,#f08c68 55%,#a84e50);box-shadow:0 0 22px #f0a078aa,0 0 55px #e58a6155}
+.electron{position:absolute;width:12px;height:12px;border-radius:50%;background:#d9fff4;box-shadow:0 0 14px #b7ffed;top:-6px;left:50%}
+.atom-caption{position:absolute;bottom:0;color:#b7ddd3;font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 38px}
+.stat{background:#fffdf8d9;border:1px solid #dce7df;border-radius:19px;padding:14px 18px;box-shadow:0 8px 25px #18343b0a}
+.stat b{display:block;color:#167e77;font-size:1.18rem}.stat span{color:var(--muted);font-size:.82rem}
+.daily{display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;margin:28px 0 38px;padding:18px 22px;border-radius:22px;background:linear-gradient(110deg,#fffaf0,#e2f4ed);border:1px solid #d4e8dc;box-shadow:var(--shadow)}
+.daily-icon{width:50px;height:50px;border-radius:16px;background:#f4dfca;display:grid;place-items:center;font-size:1.5rem}
+.daily h3{margin:0;font-size:1.08rem}.daily p{margin:3px 0 0;color:var(--muted);font-size:.9rem}.daily-date{font-size:.78rem;color:#167e77;font-weight:800;white-space:nowrap}
+.section{display:none;animation:appear .3s ease}.section.show{display:block}
+@keyframes appear{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 18px}
+.section-head h2{margin:0;font-size:clamp(1.45rem,3vw,2rem);color:#143e45}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;padding:5px 12px;border-radius:30px;background:#d8f0e8;color:#176c66;font-size:.78rem;font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid #dfe8df;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 9px;color:#17434a;font-size:1.12rem}
+.muted{color:var(--muted)}
+.callout{padding:12px 15px;border-radius:14px;background:#fff1df;border-right:4px solid var(--copper);margin:14px 0;color:#59453b}
+.formula{direction:ltr;display:inline-block;background:#e5f2ed;padding:2px 8px;border-radius:7px;font-weight:800;color:#145b58;font-family:ui-monospace,monospace}
+.order{display:flex;direction:ltr;flex-wrap:wrap;gap:7px;margin:14px 0;justify-content:center}
+.order span{background:#e0f2eb;border:1px solid #c7e2d7;padding:7px 10px;border-radius:9px;font-weight:800;font-family:monospace}
+.order span:nth-child(3n){background:#fff0e3;border-color:#f2d6bd}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+input,select{border:1px solid #cadbd3;background:#fff;border-radius:11px;padding:9px 12px;color:var(--ink)}
+input[type=number]{width:100px;direction:ltr}
+.result{background:#edf6f1;border:1px solid #d7e9df;padding:15px;border-radius:15px;margin-top:13px}
+.result .big{display:block;text-align:center;direction:ltr;font-weight:900;font-size:1.2rem;color:#126c66;word-break:break-word}
+.shells{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.shell{background:white;border:1px solid #d9e8df;border-radius:10px;padding:6px 10px}.shell b{direction:ltr;display:inline-block;color:#176c66}
+.table-intro{display:flex;align-items:center;gap:10px;background:#fff0dc;border:1px solid #f1d2ac;color:#68452e;border-radius:14px;padding:11px 14px;margin:14px 0 12px;font-weight:800;font-size:.88rem}
+.table-intro .drag{font-size:1.25rem}
+.periodic-scroll{overflow-x:auto;overflow-y:hidden;padding:9px 5px 15px;direction:ltr;scrollbar-color:#4bb6a3 #e5eee8;scrollbar-width:thin;border-radius:14px;background:#f8faf5}
+.periodic{display:grid;grid-template-columns:repeat(18,minmax(48px,1fr));grid-template-rows:repeat(4,76px);gap:5px;min-width:950px}
+.el{border:1px solid transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1.25;transition:.18s;box-shadow:0 3px 7px #163b3810;padding:3px;min-width:0}
+.el:hover{transform:translateY(-3px);filter:saturate(1.15)}
+.el .z{font-size:.62rem;align-self:flex-start;margin-left:5px;opacity:.7}.el b{font-size:1.1rem;direction:ltr}.el small{font-size:.62rem}
+.el.alkali{background:#f5d4c9;border-color:#e8b4a5}.el.alkaline{background:#f6e5b9;border-color:#e6d18d}.el.transition{background:#cbdcf3;border-color:#a9c5e9}.el.post{background:#c8e8d9;border-color:#a8d5c2}.el.metalloid{background:#dfd0ef;border-color:#c6afe1}.el.halogen{background:#f3cce0;border-color:#e5aeca}.el.noble{background:#c4e7ef;border-color:#9ed5e2}.el.hydrogen{background:#f5e2c6;border-color:#e9c995}
+.el.selected{outline:3px solid #15464b;outline-offset:2px;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.legend span{border-radius:20px;padding:4px 10px;font-size:.73rem;font-weight:700}
+.legend .alkali{background:#f5d4c9}.legend .alkaline{background:#f6e5b9}.legend .transition{background:#cbdcf3}.legend .post{background:#c8e8d9}.legend .metalloid{background:#dfd0ef}.legend .halogen{background:#f3cce0}.legend .noble{background:#c4e7ef}
+.table-help{color:var(--muted);font-size:.8rem;margin:7px 2px 0}
+.lewis-box{min-height:150px;display:grid;place-items:center;background:#f1f7f2;border-radius:16px;margin-top:12px}
+.lewis-symbol{position:relative;direction:ltr;font-size:2.6rem;font-weight:800;padding:25px 35px;color:#164b4b}
+.dot{position:absolute;font-size:1.45rem;line-height:1;color:#e27e50}.dot.t{top:0;left:50%;transform:translateX(-50%)}.dot.r{right:4px;top:50%;transform:translateY(-50%)}.dot.b{bottom:0;left:50%;transform:translateX(-50%)}.dot.l{left:4px;top:50%;transform:translateY(-50%)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.opt{background:white;border:1px solid #dce6df;border-radius:11px;padding:9px 12px;text-align:right;color:var(--ink)}
+.opt:hover{border-color:#62bca9;background:#f2faf6}.opt.correct{background:#dff3e8;border-color:#69b68f}.opt.wrong{background:#fbe6df;border-color:#dc9076}
+.feedback{min-height:24px;color:#39766e;font-size:.85rem;margin-top:8px}
+.quizq{padding:15px 0;border-bottom:1px solid var(--line)}.quizq:last-of-type{border:0}.quizq p{font-weight:800;margin:0 0 10px}
+.game{text-align:center}.game-prompt{font-size:1.35rem;font-weight:900;margin:15px}.choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.score{font-weight:900;color:#147b70}
+.footer{margin-top:48px;padding:30px 24px 26px;background:#102f38;color:#e9f3ed;border-radius:30px;text-align:center;box-shadow:0 18px 45px #102b3525}
+.footer-title{font-size:1.25rem;font-weight:900}.footer-title span{color:#e9a16f;padding:0 7px}
+.footer-rule{width:min(280px,70%);height:2px;margin:18px auto 20px;background:linear-gradient(90deg,transparent,#e5a06e,#72cdbc,transparent)}
+.credit-label{color:#9dd9cb;font-size:.83rem;font-weight:800;margin-top:13px}.credit-name{font-size:1.12rem;font-weight:900;color:white}.footer-note{color:#b8cec7;font-size:.82rem;margin-top:14px}
+.hidden{display:none!important}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column;padding:11px 15px}.navlinks{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.navlinks button{white-space:nowrap}.hero{grid-template-columns:1fr;padding:30px 24px}.atom-stage{height:205px}.grid2{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.daily{grid-template-columns:auto 1fr}.daily-date{grid-column:2}.stats{gap:8px}.stat{padding:11px}.periodic{min-width:950px}}
+@media(max-width:480px){main{padding:17px 12px 35px}.hero{border-radius:25px;padding:25px 20px}.hero h1{font-size:2.35rem}.stats{grid-template-columns:1fr}.daily{padding:14px;gap:10px}.card{padding:17px;border-radius:20px}.options{grid-template-columns:1fr}.footer{padding:25px 16px;border-radius:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="#" onclick="showTab('home');return false"><span class="logo">⚛</span><span>اتم‌نگار</span></a>
+  <div class="navlinks" aria-label="بخش‌های سایت">
+   <button class="active" data-tab="home" onclick="showTab('home')">خانه</button>
+   <button data-tab="lab" onclick="showTab('lab')">آزمایشگاه اتم</button>
+   <button data-tab="table" onclick="showTab('table')">جدول تناوبی</button>
+   <button data-tab="lewis" onclick="showTab('lewis')">لوویس</button>
+   <button data-tab="quiz" onclick="showTab('quiz')">آزمون</button>
+   <button data-tab="game" onclick="showTab('game')">بازی</button>
+  </div>
+ </nav>
+</header>
+<main>
+<section id="home" class="section show">
+ <div class="hero">
+  <div>
+   <div class="kicker">دفتر کشف عناصر · شیمی دهم</div>
+   <h1>هر اتم،<br><span>یک دنیای تازه</span></h1>
+   <p>به اتم‌نگار خوش آمدی؛ جایی برای کشف نظم پنهان الکترون‌ها، شناخت جایگاه عنصرها و تمرین مفاهیم شیمی با ابزارهای تعاملی.</p>
+   <div class="actions">
+    <button class="btn primary" onclick="showTab('lab')">شروع آزمایشگاه ←</button>
+    <button class="btn ghost" onclick="showTab('table')">کشف جدول تناوبی</button>
+   </div>
+  </div>
+  <div class="atom-stage" aria-label="تصویر متحرک یک اتم">
+   <div class="atom"><div class="orbit"><i class="electron"></i></div><div class="orbit o2"><i class="electron"></i></div><div class="orbit o3"><i class="electron"></i></div><div class="nucleus"></div></div>
+   <div class="atom-caption">مدلی نمادین از ساختار اتم</div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>۰۱ — ۳۶</b><span>محدودهٔ عنصرهای ابزار آرایش الکترونی</span></div>
+  <div class="stat"><b>۴ ابزار</b><span>آرایش، جدول، لوویس و آزمون</span></div>
+  <div class="stat"><b>یادگیری فعال</b><span>تمرین کن، بررسی کن، دوباره تلاش کن</span></div>
+ </div>
+ <div class="daily">
+  <div class="daily-icon">✦</div>
+  <div><h3 id="dailyTitle">یادداشت امروز</h3><p id="dailyText">هر روز یک مفهوم تازه برای مرور و یادگیری.</p></div>
+  <div class="daily-date" id="dailyDate"></div>
+ </div>
+ <div class="section-head"><div><h2>از کجا شروع کنیم؟</h2><p>یکی از ایستگاه‌های یادگیری را انتخاب کن.</p></div><span class="badge">مسیر اکتشاف</span></div>
+ <div class="grid2">
+  <article class="card"><span class="badge">ایستگاه ۱</span><h3>ردیابی الکترون‌ها</h3><p class="muted">عدد اتمی را وارد کن و ببین الکترون‌ها چگونه زیرلایه‌ها را پر می‌کنند.</p><button class="btn warm" onclick="showTab('lab')">ورود به آزمایشگاه</button></article>
+  <article class="card"><span class="badge">ایستگاه ۲</span><h3>خواندن نقشهٔ عنصرها</h3><p class="muted">با انتخاب هر عنصر، گروه، دوره و آرایش آن را بررسی کن.</p><button class="btn primary" onclick="showTab('table')">رفتن به جدول</button></article>
+ </div>
+</section>
+
+<section id="lab" class="section">
+ <div class="section-head"><div><h2>آزمایشگاه آرایش الکترونی</h2><p>عدد اتمی را وارد کن تا آرایش الکترونی و توزیع لایه‌ای نمایش داده شود.</p></div><span class="badge">قاعدهٔ آفبا</span></div>
+ <div class="grid2">
+  <div class="card"><h3>نردبان انرژی زیرلایه‌ها</h3><p class="muted">ترتیب پرشدن زیرلایه‌ها در این محدوده:</p>
+   <div class="order"><span>1s</span><span>2s</span><span>2p</span><span>3s</span><span>3p</span><span>4s</span><span>3d</span><span>4p</span></div>
+   <div class="callout"><b>قاعدهٔ آفبا:</b> زیرلایه‌ها به ترتیب افزایش انرژی پر می‌شوند؛ ابتدا زیرلایه‌ای که انرژی کمتری دارد.</div>
+   <h3>گنجایش زیرلایه‌ها</h3><div class="actions"><span class="badge">s: ۲</span><span class="badge">p: ۶</span><span class="badge">d: ۱۰</span><span class="badge">f: ۱۴</span></div>
+  </div>
+  <div class="card"><h3>میز کار اتم‌نگار</h3><p class="muted">عدد اتمی را از ۱ تا ۳۶ وارد کن.</p>
+   <div class="controls"><label for="atomicNumber">عدد اتمی:</label><input id="atomicNumber" type="number" min="1" max="36" value="11"><button class="btn warm" onclick="buildAtom()">نمایش آرایش</button></div>
+   <div class="result" id="atomResult" aria-live="polite"></div>
+   <p class="muted" style="font-size:.8rem">در این ابزار، استثناهای آرایش کروم و مس نیز در نظر گرفته شده‌اند.</p>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>یک پرسش سریع</h3><p>آرایش الکترونی سدیم با عدد اتمی ۱۱ کدام است؟</p>
+   <div class="options" id="miniConfig">
+    <button class="opt" onclick="miniCheck(this,false)">1s² 2s² 2p⁵ 3s²</button><button class="opt" onclick="miniCheck(this,true)">1s² 2s² 2p⁶ 3s¹</button><button class="opt" onclick="miniCheck(this,false)">1s² 2s² 2p⁶ 3s²</button><button class="opt" onclick="miniCheck(this,false)">1s² 2s¹ 2p⁶ 3s²</button>
+   </div><div class="feedback" id="miniFeedback"></div>
+  </div>
+  <div class="card"><h3>چرا آرایش الکترونی مهم است؟</h3><p class="muted">آرایش الکترونی، چگونگی قرارگرفتن الکترون‌ها در اتم را نشان می‌دهد و به شناخت ویژگی‌ها و جایگاه عنصرها کمک می‌کند.</p><div class="callout">به ترتیب پرشدن زیرلایه‌ها و تعداد الکترون‌ها دقت کن.</div></div>
+ </div>
+</section>
+
+<section id="table" class="section">
+ <div class="section-head"><div><h2>نقشهٔ رنگی عنصرها</h2><p>یک عنصر را لمس کن تا اطلاعات آن را ببینی.</p></div><span class="badge">جدول تناوبی تعاملی</span></div>
+ <div class="card">
+  <div class="legend">
+   <span class="alkali">فلزهای قلیایی</span><span class="alkaline">فلزهای قلیایی خاکی</span><span class="transition">فلزهای واسطه</span><span class="post">فلزهای دیگر</span><span class="metalloid">شبه‌فلزها</span><span class="halogen">هالوژن‌ها</span><span class="noble">گازهای نجیب</span>
+  </div>
+  <div class="table-intro"><span class="drag">↔</span><span>جدول ۱۸ ستون دارد؛ برای دیدن همهٔ عنصرها، آن را به چپ و راست بکشید.</span></div>
+  <div class="periodic-scroll" tabindex="0" role="region" aria-label="جدول تناوبی؛ برای دیدن ستون‌های دیگر به چپ و راست پیمایش کنید"><div class="periodic" id="periodic"></div></div>
+  <p class="table-help">در گوشی، انگشتت را روی جدول بگذار و به چپ یا راست بکش. برای دیدن جزئیات، روی خانهٔ هر عنصر بزن.</p>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>شناسنامهٔ عنصر</h3><div class="controls"><label for="elementSelect">انتخاب عنصر:</label><select id="elementSelect" onchange="showElement()"></select></div><div class="result" id="elementInfo">برای دیدن اطلاعات، یک عنصر انتخاب کن.</div></div>
+  <div class="card"><h3>چطور جایگاه را بخوانیم؟</h3><ol><li>شمارهٔ لایهٔ بیرونی به تعیین دوره کمک می‌کند.</li><li>برای عنصرهای گروه‌های اصلی، تعداد الکترون‌های ظرفیت در تعیین گروه راهنماست.</li><li>برای عنصرهای واسطه، آرایش زیرلایه‌های <span class="formula">ns</span> و <span class="formula">(n−1)d</span> نیز اهمیت دارد.</li></ol><div class="callout">خانهٔ رنگی، دسته‌بندی کلی عنصر را نشان می‌دهد.</div></div>
+ </div>
+</section>
+
+<section id="lewis" class="section">
+ <div class="section-head"><div><h2>نمایشگر آرایش الکترون ـ نقطه‌ای لوویس</h2><p>نماد عنصر را انتخاب کن و الکترون‌های ظرفیت را به شکل نقطه ببین.</p></div><span class="badge">الکترون‌های ظرفیت</span></div>
+ <div class="grid2">
+  <div class="card"><h3>میز رسم لوویس</h3><div class="controls"><label for="lewisSelect">عنصر:</label><select id="lewisSelect" onchange="drawLewis()"></select></div><div class="lewis-box" id="lewisDrawing"></div><p class="muted" id="lewisText" style="text-align:center"></p></div>
+  <div class="card"><h3>راهنمای رسم</h3><ol><li>نماد شیمیایی عنصر را بنویس.</li><li>به تعداد الکترون‌های ظرفیت، نقطه پیرامون نماد قرار بده.</li><li>ابتدا سمت‌ها را جداگانه پر کن.</li><li>پس از قرارگرفتن یک نقطه در هر سمت، نقطه‌های بعدی جفت می‌شوند.</li></ol><div class="callout">در نماد لوویس، نقطه‌ها نشان‌دهندهٔ الکترون‌های ظرفیت‌اند.</div></div>
+ </div>
+</section>
+
+<section id="quiz" class="section">
+ <div class="section-head"><div><h2>آزمونک اتم‌نگار</h2><p>پاسخ بده و همان‌جا بازخورد بگیر.</p></div><span class="badge">۵ پرسش</span></div>
+ <div class="card" id="quizCard">
+  <div class="quizq"><p>۱. گنجایش زیرلایهٔ p چند الکترون است؟</p><div class="options"><button class="opt" data-correct="false">۲</button><button class="opt" data-correct="true">۶</button><button class="opt" data-correct="false">۱۰</button><button class="opt" data-correct="false">۱۴</button></div><div class="feedback"></div></div>
+  <div class="quizq"><p>۲. طبق قاعدهٔ آفبا، ابتدا کدام زیرلایه پر می‌شود؟</p><div class="options"><button class="opt" data-correct="true">زیرلایه با انرژی کمتر</button><button class="opt" data-correct="false">زیرلایه با عدد n بزرگ‌تر</button><button class="opt" data-correct="false">همیشه زیرلایهٔ p</button><button class="opt" data-correct="false">زیرلایه با ظرفیت بیشتر</button></div><div class="feedback"></div></div>
+  <div class="quizq"><p>۳. آرایش فشردهٔ سدیم کدام است؟</p><div class="options"><button class="opt" data-correct="false">[He] 2s²</button><button class="opt" data-correct="true">[Ne] 3s¹</button><button class="opt" data-correct="false">[Ar] 4s¹</button><button class="opt" data-correct="false">[Ne] 3s²</button></div><div class="feedback"></div></div>
+  <div class="quizq"><p>۴. سدیم چند الکترون ظرفیت دارد؟</p><div class="options"><button class="opt" data-correct="true">۱</button><button class="opt" data-correct="false">۲</button><button class="opt" data-correct="false">۷</button><button class="opt" data-correct="false">۸</button></div><div class="feedback"></div></div>
+  <div class="quizq"><p>۵. نقطه‌ها در نماد لوویس چه چیزی را نشان می‌دهند؟</p><div class="options"><button class="opt" data-correct="false">پروتون‌ها</button><button class="opt" data-correct="false">همهٔ الکترون‌ها</button><button class="opt" data-correct="true">الکترون‌های ظرفیت</button><button class="opt" data-correct="false">نوترون‌ها</button></div><div class="feedback"></div></div>
+  <div class="callout" id="quizScore">هنوز پاسخی ثبت نشده است.</div><button class="btn warm" onclick="resetQuiz()">شروع دوباره</button>
+ </div>
+</section>
+
+<section id="game" class="section">
+ <div class="section-head"><div><h2>بازی: عنصر را کشف کن</h2><p>از روی تعداد الکترون‌های ظرفیت، عنصر درست را پیدا کن.</p></div><span class="badge">چالش کوتاه</span></div>
+ <div class="card game"><div>امتیاز تو: <span class="score" id="gameScore">۰</span></div><div class="game-prompt" id="gamePrompt">عنصری با ۱ الکترون ظرفیت را پیدا کن.</div><div class="choices" id="gameChoices"></div><div class="feedback" id="gameFeedback"></div><button class="btn warm" style="margin-top:12px" onclick="nextGame()">سؤال بعدی</button></div>
+</section>
+
+<footer class="footer">
+ <div class="footer-title">اتم‌نگار <span>·</span> پروژهٔ آموزشی شیمی دهم</div>
+ <div class="footer-rule"></div>
+ <div class="credit-label">تهیه و تنظیم</div><div class="credit-name">زینب سادات موسوی</div>
+ <div class="credit-label">دبیر درس شیمی</div><div class="credit-name">سرکار خانم جوکار</div>
+ <div class="footer-note">طراحی‌شده برای یادگیری، کشف و تمرین کلاسی</div>
+</footer>
+</main>
+<script>
+const elements=[
+[1,'H','هیدروژن',1,1,1,'hydrogen'],[2,'He','هلیم',1,18,2,'noble'],
+[3,'Li','لیتیم',2,1,1,'alkali'],[4,'Be','بریلیم',2,2,2,'alkaline'],
+[5,'B','بور',2,13,3,'metalloid'],[6,'C','کربن',2,14,4,'post'],[7,'N','نیتروژن',2,15,5,'post'],[8,'O','اکسیژن',2,16,6,'post'],[9,'F','فلوئور',2,17,7,'halogen'],[10,'Ne','نئون',2,18,8,'noble'],
+[11,'Na','سدیم',3,1,1,'alkali'],[12,'Mg','منیزیم',3,2,2,'alkaline'],[13,'Al','آلومینیم',3,13,3,'post'],[14,'Si','سیلیسیم',3,14,4,'metalloid'],[15,'P','فسفر',3,15,5,'post'],[16,'S','گوگرد',3,16,6,'post'],[17,'Cl','کلر',3,17,7,'halogen'],[18,'Ar','آرگون',3,18,8,'noble'],
+[19,'K','پتاسیم',4,1,1,'alkali'],[20,'Ca','کلسیم',4,2,2,'alkaline'],[21,'Sc','اسکاندیم',4,3,2,'transition'],[22,'Ti','تیتانیم',4,4,2,'transition'],[23,'V','وانادیم',4,5,2,'transition'],[24,'Cr','کروم',4,6,1,'transition'],[25,'Mn','منگنز',4,7,2,'transition'],[26,'Fe','آهن',4,8,2,'transition'],[27,'Co','کبالت',4,9,2,'transition'],[28,'Ni','نیکل',4,10,2,'transition'],[29,'Cu','مس',4,11,1,'transition'],[30,'Zn','روی',4,12,2,'transition'],[31,'Ga','گالیم',4,13,3,'post'],[32,'Ge','ژرمانیم',4,14,4,'metalloid'],[33,'As','آرسنیک',4,15,5,'metalloid'],[34,'Se','سلنیم',4,16,6,'post'],[35,'Br','برم',4,17,7,'halogen'],[36,'Kr','کریپتون',4,18,8,'noble']
+].map(a=>({z:a[0],s:a[1],name:a[2],period:a[3],group:a[4],val:a[5],type:a[6]}));
+const order=['1s','2s','2p','3s','3p','4s','3d','4p'];
+const capacities={'s':2,'p':6,'d':10,'f':14};
+function config(z){
+ let remaining=z,parts=[];
+ for(const sub of order){const cap=capacities[sub[1]],n=Math.min(cap,remaining);if(n>0)parts.push([sub,n]);remaining-=n;if(!remaining)break;}
+ if(z===24)parts=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',1],['3d',5]];
+ if(z===29)parts=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',1],['3d',10]];
+ return parts;
+}
+function superscript(n){return String(n).replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);}
+function confText(z){return config(z).map(([s,n])=>s+superscript(n)).join(' ');}
+function shellText(z){let shells=[0,0,0,0];config(z).forEach(([s,n])=>{let k=+s[0]-1;if(k<4)shells[k]+=n;});return shells.filter(Boolean);}
+function showTab(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));
+ document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function buildAtom(){
+ const input=document.getElementById('atomicNumber'),z=Number(input.value),box=document.getElementById('atomResult');
+ if(!Number.isInteger(z)||z<1||z>36){box.innerHTML='<b>عدد اتمی باید عددی بین ۱ تا ۳۶ باشد.</b>';return;}
+ const e=elements[z-1],shells=shellText(z);
+ box.innerHTML=`<div style="text-align:center;font-weight:900">${e.name} (${e.s}) · عدد اتمی ${z}</div><span class="big">${confText(z)}</span><div class="shells">${shells.map((n,i)=>`<span class="shell">لایهٔ ${i+1}: <b>${n}</b></span>`).join('')}</div>`;
+}
+function miniCheck(btn,ok){document.querySelectorAll('#miniConfig .opt').forEach(b=>b.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');document.getElementById('miniFeedback').textContent=ok?'آفرین! آرایش سدیم درست است.':'دوباره بررسی کن؛ سدیم ۱۱ الکترون دارد.';}
+function renderTable(){
+ const root=document.getElementById('periodic');root.innerHTML='';
+ elements.forEach(e=>{
+  const b=document.createElement('button');b.className='el '+e.type;b.type='button';b.style.gridColumn=e.group;b.style.gridRow=e.period;
+  b.innerHTML=`<span class="z">${e.z}</span><b>${e.s}</b><small>${e.name}</small>`;b.title=`${e.name}؛ عدد اتمی ${e.z}`;b.onclick=()=>selectElement(e.z);b.dataset.z=e.z;root.appendChild(b);
+ });
+ const sel=document.getElementById('elementSelect');sel.innerHTML=elements.map(e=>`<option value="${e.z}">${e.name} (${e.s})</option>`).join('');sel.value='11';showElement();
+}
+function selectElement(z){document.getElementById('elementSelect').value=String(z);showElement();}
+function showElement(){
+ const z=Number(document.getElementById('elementSelect').value),e=elements[z-1];if(!e)return;
+ document.querySelectorAll('.el').forEach(b=>b.classList.toggle('selected',Number(b.dataset.z)===z));
+ document.getElementById('elementInfo').innerHTML=`<div style="display:flex;align-items:center;gap:13px"><div style="font-size:2rem;font-weight:900;color:#176c66;direction:ltr">${e.s}</div><div><b>${e.name}</b><div class="muted">عدد اتمی: ${z}</div></div></div><div class="shells"><span class="shell">دوره: <b>${e.period}</b></span><span class="shell">گروه: <b>${e.group}</b></span><span class="shell">الکترون ظرفیت: <b>${e.val}</b></span></div><p class="muted" style="margin-bottom:4px">آرایش الکترونی:</p><span class="big">${confText(z)}</span>`;
+}
+function drawLewis(){
+ const z=Number(document.getElementById('lewisSelect').value),e=elements[z-1],box=document.getElementById('lewisDrawing');if(!e)return;
+ const dots=['t','r','b','l'];let html=`<div class="lewis-symbol">${dots.slice(0,Math.min(e.val,4)).map(p=>`<span class="dot ${p}">•</span>`).join('')}${e.val>4?'<span class="dot t" style="left:calc(50% + 10px)">•</span>':''}${e.val>5?'<span class="dot r" style="top:calc(50% + 10px)">•</span>':''}${e.val>6?'<span class="dot b" style="left:calc(50% + 10px)">•</span>':''}${e.val>7?'<span class="dot l" style="top:calc(50% + 10px)">•</span>':''}${e.s}</div>`;
+ box.innerHTML=html;document.getElementById('lewisText').textContent=`${e.name} · ${e.val} الکترون ظرفیت`;
+}
+function initLewis(){
+ const allowed=elements.filter(e=>e.z<=20||e.z>=31);const sel=document.getElementById('lewisSelect');sel.innerHTML=allowed.map(e=>`<option value="${e.z}">${e.name} (${e.s})</option>`).join('');sel.value='8';drawLewis();
+}
+const dailyTopics=[
+['قاعدهٔ آفبا','الکترون‌ها ابتدا زیرلایه‌هایی را پر می‌کنند که انرژی کمتری دارند.'],
+['گنجایش زیرلایه‌ها','زیرلایه‌های s، p، d و f به‌ترتیب گنجایش ۲، ۶، ۱۰ و ۱۴ الکترون دارند.'],
+['آرایش فشرده','در آرایش فشرده، بخش داخلی آرایش با نماد گاز نجیب پیشین نشان داده می‌شود.'],
+['الکترون ظرفیت','الکترون‌های لایهٔ بیرونی در بررسی رفتار شیمیایی عنصرها اهمیت دارند.'],
+['نماد لوویس','در نماد الکترون ـ نقطه‌ای لوویس، الکترون‌های ظرفیت با نقطه نمایش داده می‌شوند.'],
+['جدول تناوبی','جایگاه عنصرها در جدول با آرایش الکترونی آن‌ها ارتباط دارد.'],
+['استثناهای آرایش','کروم و مس از نمونه‌های آرایش الکترونی استثنایی در این محدوده‌اند.']
+];
+function initDaily(){
+ const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000),topic=dailyTopics[((day%dailyTopics.length)+dailyTopics.length)%dailyTopics.length];
+ document.getElementById('dailyTitle').textContent='مفهوم امروز: '+topic[0];document.getElementById('dailyText').textContent=topic[1];document.getElementById('dailyDate').textContent=now.toLocaleDateString('fa-IR');
+}
+let qScore=0,qAnswered=0;
+document.querySelectorAll('#quizCard .quizq').forEach(q=>{
+ q.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+  if(q.dataset.done)return;q.dataset.done='1';qAnswered++;const correct=btn.dataset.correct==='true';
+  if(correct){qScore++;btn.classList.add('correct');q.querySelector('.feedback').textContent='درست است!';}
+  else{btn.classList.add('wrong');q.querySelector('.opt[data-correct="true"]').classList.add('correct');q.querySelector('.feedback').textContent='این گزینه درست نیست؛ پاسخ درست مشخص شده است.';}
+  document.getElementById('quizScore').textContent=`نتیجه: ${qScore} پاسخ درست از ${qAnswered} پرسش پاسخ‌داده‌شده.`;
+ }));
+});
+function resetQuiz(){qScore=0;qAnswered=0;document.querySelectorAll('#quizCard .quizq').forEach(q=>{delete q.dataset.done;q.querySelectorAll('.opt').forEach(b=>b.classList.remove('correct','wrong'));q.querySelector('.feedback').textContent='';});document.getElementById('quizScore').textContent='هنوز پاسخی ثبت نشده است.';}
+const gamePool=elements.filter(e=>e.z<=20||e.z>=31);let gameScore=0,currentGame=null;
+function nextGame(){
+ const target=gamePool[Math.floor(Math.random()*gamePool.length)];currentGame=target;document.getElementById('gamePrompt').textContent=`عنصری با ${target.val} الکترون ظرفیت را پیدا کن.`;document.getElementById('gameFeedback').textContent='';
+ const others=gamePool.filter(e=>e.z!==target.z).sort(()=>Math.random()-.5).slice(0,3);const choices=[target,...others].sort(()=>Math.random()-.5);
+ document.getElementById('gameChoices').innerHTML=choices.map(e=>`<button class="btn ghost" style="background:#e5f3ed;color:#17434a;border:1px solid #c9e2d8" onclick="answerGame(${e.z},this)">${e.name} (${e.s})</button>`).join('');
+}
+function answerGame(z,btn){if(!currentGame||document.getElementById('gameChoices').dataset.done)return;document.getElementById('gameChoices').dataset.done='1';if(z===currentGame.z){gameScore++;document.getElementById('gameFeedback').textContent='آفرین! درست پیدا کردی.';}else{document.getElementById('gameFeedback').textContent=`پاسخ درست ${currentGame.name} بود.`;}document.getElementById('gameScore').textContent=gameScore.toLocaleString('fa-IR');}
+document.getElementById('gameChoices').addEventListener('click',()=>{});
+const observer=new MutationObserver(()=>{document.getElementById('gameChoices').dataset.done='';});observer.observe(document.getElementById('gameChoices'),{childList:true});
+renderTable();initLewis();buildAtom();initDaily();nextGame();
+</script>
+</body>
+</html>
